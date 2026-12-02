@@ -39,6 +39,10 @@ ENTRY = (
 assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, must be 1-200"
 assert "\n" not in ENTRY, "entry must be a single line"
 assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
+# The brief's first criterion: the line must read as the device speaking
+# (first person), not a description of one — fail loudly if it isn't.
+assert ENTRY[:4] in ("I'm ", "I am") or " I'm " in ENTRY, \
+    "entry must speak in the GPS's own first-person voice"
 
 
 def main() -> None:
